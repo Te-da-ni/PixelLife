@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelLift — local media enhancement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>pixel<span>lift</span></span></a>
+    <nav>
+      <a class="nav-link active" href="#studio"><span>✦</span> Enhance studio</a>
+      <a class="nav-link" href="#history"><span>◷</span> Recent exports</a>
+      <a class="nav-link" href="#guide"><span>?</span> Quick guide</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="local-pill"><b></b><span>LOCAL PROCESSING</span></div>
+      <p>Your files never leave<br>this device.</p>
+      <button class="theme-button" id="themeToggle">◐ &nbsp; Night contrast</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <button class="mobile-brand brand" aria-label="PixelLift"><span class="brand-mark"><i></i><i></i><i></i></span></button>
+      <div class="device-state"><span></span> Processing on this device</div>
+      <button class="help-button">Help center <b>↗</b></button>
+    </header>
+
+    <section class="hero" id="studio">
+      <div class="eyebrow">OFFLINE IMAGE + VIDEO ENHANCEMENT</div>
+      <h1>Make every pixel<br><em>count.</em></h1>
+      <p>Improve resolution, revive detail, and export beautiful media — entirely on your own hardware.</p>
+    </section>
+
+    <section class="workbench" aria-label="Enhancement workspace">
+      <div class="drop-area" id="dropArea">
+        <input id="fileInput" type="file" accept="image/*,video/*" hidden>
+        <div class="upload-icon"><span>↑</span></div>
+        <h2>Drop your media here</h2>
+        <p>Images up to 30 MB · Videos up to 250 MB</p>
+        <button class="primary" id="browseButton">Choose a file <span>→</span></button>
+        <div class="format-row"><span>JPG</span><span>PNG</span><span>WEBP</span><span>MP4</span><span>MOV</span></div>
+      </div>
+
+      <div class="editor" id="editor">
+        <div class="editor-head"><span>YOUR PREVIEW</span><button id="clearButton">× Clear file</button></div>
+        <div class="preview-shell">
+          <div class="preview-empty">Your media preview<br>will appear here.</div>
+          <img id="imagePreview" alt="Selected media preview" />
+          <video id="videoPreview" controls muted></video>
+          <div class="comparison-line" id="comparisonLine"><span>Before</span><b></b><span>Enhanced</span></div>
+        </div>
+        <div class="file-meta" id="fileMeta"><span>NO FILE SELECTED</span><span>—</span></div>
+      </div>
+    </section>
+
+    <section class="controls" id="controls">
+      <div class="control-title"><div><div class="eyebrow">ENHANCEMENT SETTINGS</div><h2>Dial in the detail.</h2></div><div class="estimate">EST. PROCESSING <strong id="estimate">—</strong></div></div>
+      <div class="setting-grid">
+        <label class="setting-card scale-card"><span class="setting-label">UPSCALE FACTOR</span><div class="scale-options"><button data-scale="2" class="selected">2×</button><button data-scale="3">3×</button><button data-scale="4">4×</button></div><small>Output resolution is increased on-device.</small></label>
+        <label class="setting-card"><span class="setting-label">RESTORE DETAIL</span><div class="switch-line"><span>Texture recovery</span><input type="checkbox" id="detailToggle" checked><i></i></div><small>Balances edges and natural texture.</small></label>
+        <label class="setting-card"><span class="setting-label">REDUCE NOISE</span><div class="range-line"><input type="range" id="noiseRange" min="0" max="100" value="35"><b id="noiseValue">35%</b></div><small>Removes compression artifacts and grain.</small></label>
+      </div>
+      <div class="action-row"><div class="privacy-note"><span>⌁</span><p><b>100% private by design</b><br>All processing happens in your browser.</p></div><button class="enhance-button" id="enhanceButton" disabled>Enhance media <span>↗</span></button></div>
+    </section>
+
+    <section class="how" id="guide"><div><div class="eyebrow">HOW IT WORKS</div><h2>Better quality,<br>zero compromise.</h2></div><div class="steps"><article><b>01</b><h3>Choose media</h3><p>Add an image or video from your device.</p></article><article><b>02</b><h3>Set your style</h3><p>Choose scale and enhancement preferences.</p></article><article><b>03</b><h3>Export locally</h3><p>Download your high-resolution result.</p></article></div></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="processing" id="processing"><div class="processing-card"><div class="spin"></div><div class="eyebrow">LOCAL ENGINE RUNNING</div><h2 id="processTitle">Enhancing your image</h2><p id="processStatus">Preparing pixels…</p><div class="progress"><i id="progressBar"></i></div><small id="progressNumber">0%</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
