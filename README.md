@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # PixelLift — offline Python super-resolution
 
 `upscale.py` is a functional command-line image upscaler based on OpenCV's DNN Super Resolution module and the pretrained FSRCNN model. It runs on the CPU, does not send your images to a server, and preserves PNG transparency.
